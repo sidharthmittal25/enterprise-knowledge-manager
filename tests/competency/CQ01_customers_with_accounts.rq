@@ -1,0 +1,8 @@
+# CQ01: Which customers hold which accounts, and of what product?
+PREFIX cust: <https://kg.example.com/ontology/customer#>
+SELECT ?customerId ?accountNo ?productCode WHERE {
+  ?c a cust:Customer ; cust:customerId ?customerId ; cust:hasAccount ?a .
+  ?a cust:accountNo ?accountNo ; cust:ofProduct ?p .
+  ?p cust:productCode ?productCode .
+}
+ORDER BY ?customerId ?accountNo

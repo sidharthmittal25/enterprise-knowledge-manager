@@ -1,0 +1,57 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://kg.example.com/shapes/customer#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:AccountShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Account must have exactly one accountNo." ;
+            sh:minCount 1 ;
+            sh:path cust:accountNo ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "Account balance should be a single decimal value." ;
+            sh:path cust:balance ;
+            sh:severity sh:Warning ],
+        [ sh:class cust:Product ;
+            sh:maxCount 1 ;
+            sh:message "Account must be of exactly one Product." ;
+            sh:minCount 1 ;
+            sh:path cust:ofProduct ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "Account must have exactly one openedOn date." ;
+            sh:minCount 1 ;
+            sh:path cust:openedOn ] ;
+    sh:targetClass cust:Account .
+
+shp:CustomerShape a sh:NodeShape ;
+    sh:property [ sh:class cust:Account ;
+            sh:message "hasAccount must point to an Account." ;
+            sh:path cust:hasAccount ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Customer must have exactly one customerId of the form C000000." ;
+            sh:minCount 1 ;
+            sh:path cust:customerId ;
+            sh:pattern "^C[0-9]{6}$" ],
+        [ sh:datatype xsd:string ;
+            sh:message "Customer must have a name." ;
+            sh:minCount 1 ;
+            sh:path core:name ],
+        [ sh:in ( "RETAIL" "SME" "CORPORATE" ) ;
+            sh:maxCount 1 ;
+            sh:message "Segment must be one of RETAIL, SME, CORPORATE." ;
+            sh:path cust:segment ] ;
+    sh:targetClass cust:Customer .
+
+shp:ProductShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Product must have exactly one productCode." ;
+            sh:minCount 1 ;
+            sh:path cust:productCode ] ;
+    sh:targetClass cust:Product .

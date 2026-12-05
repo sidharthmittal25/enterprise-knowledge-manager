@@ -1,0 +1,31 @@
+# KLM content-repo policy. See IMPLEMENTATION_PLAN.md section 6.3.
+project: enterprise-knowledge
+base_iri: https://kg.example.com/ontology/
+
+# Prefixes used when KLM rewrites files as canonical Turtle (overrides whatever the
+# exporting tool used, so diffs never show prefix-only changes).
+prefixes:
+  core: https://kg.example.com/ontology/core#
+  cust: https://kg.example.com/ontology/customer#
+  shp:  https://kg.example.com/shapes/customer#
+  kl:   https://kg.example.com/meta/lpg#
+  ex:   https://kg.example.com/data/
+
+modules:
+  - { id: core,     kind: ontology, path: ontology/core/core.ttl,        owner: kg-core-team,    maturity: release }
+  - { id: customer, kind: ontology, path: ontology/domains/customer.ttl, owner: customer-domain, maturity: provisional }
+
+shapes:  [shapes/*.shapes.ttl]
+mapping: mappings/lpg-mapping.ttl
+
+reasoner: elk            # elk | hermit
+shacl:
+  engine: pyshacl        # pyshacl | jena
+  inference: rdfs        # none | rdfs | owlrl
+
+gates:
+  beta: { block_on: [blocker], allow_waivers: true }
+  prod: { block_on: [blocker, warning], allow_waivers: true, require_beta_soak_hours: 24 }
+
+blast_radius:
+  max_deleted_pct: 5

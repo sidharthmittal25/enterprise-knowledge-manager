@@ -1,0 +1,18 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix ex: <https://kg.example.com/data/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:A1001 a cust:Account ;
+    cust:accountNo "A1001" ;
+    cust:ofProduct ex:P-SAV ;
+    cust:openedOn "2024-03-01"^^xsd:date .
+
+ex:C000001 a cust:Customer ;
+    core:name "Asha Rao" ;
+    cust:customerId "C000001" ;
+    cust:hasAccount ex:A1001 ;
+    cust:segment "RETAIL" .
+
+ex:P-SAV a cust:Product ;
+    cust:productCode "P-SAV" .

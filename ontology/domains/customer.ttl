@@ -1,0 +1,103 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://kg.example.com/ontology/customer> a owl:Ontology ;
+    rdfs:label "Customer Domain Ontology"@en ;
+    dcterms:description "Customers, their accounts and the products those accounts hold."@en ;
+    dcterms:license <https://example.com/licenses/internal> ;
+    owl:imports <https://kg.example.com/ontology/core> ;
+    owl:versionInfo "0.1.0" .
+
+cust:Account a owl:Class ;
+    rdfs:label "Account"@en ;
+    skos:definition "A contractual arrangement through which a customer uses a product."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:subClassOf core:Party ;
+    skos:definition "A party that holds at least one account with the enterprise."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    skos:definition "A product or service offered by the enterprise."@en ;
+    core:owner "product-domain" ;
+    core:status "approved" .
+
+cust:accountNo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "account number"@en ;
+    rdfs:domain cust:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Unique account number."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:balance a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "balance"@en ;
+    rdfs:domain cust:Account ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Current balance of the account in the account currency."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:customerId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "customer id"@en ;
+    rdfs:domain cust:Customer ;
+    rdfs:range xsd:string ;
+    skos:definition "Enterprise-wide customer identifier, format C followed by 6 digits."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:hasAccount a owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:domain cust:Customer ;
+    rdfs:range cust:Account ;
+    skos:definition "Links a customer to an account they hold."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:ofProduct a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "of product"@en ;
+    rdfs:domain cust:Account ;
+    rdfs:range cust:Product ;
+    skos:definition "The product an account is an instance of."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:openedOn a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "opened on"@en ;
+    rdfs:domain cust:Account ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the account was opened."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .
+
+cust:productCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "product code"@en ;
+    rdfs:domain cust:Product ;
+    rdfs:range xsd:string ;
+    skos:definition "Unique product code."@en ;
+    core:owner "product-domain" ;
+    core:status "approved" .
+
+cust:segment a owl:DatatypeProperty ;
+    rdfs:label "segment"@en ;
+    rdfs:domain cust:Customer ;
+    rdfs:range xsd:string ;
+    skos:definition "Customer segment: RETAIL, SME or CORPORATE."@en ;
+    core:owner "customer-domain" ;
+    core:status "approved" .

@@ -1,0 +1,8 @@
+# Large LPG datasets live in object storage; Git only holds pointers + checksums.
+# Populated by KLM on dataset upload (F2.9). Example entry:
+datasets: []
+#  - id: customer-graph
+#    version: 2026-12-05.1
+#    uri: objects://datasets/customer-graph/2026-12-05.1/
+#    target_ontology_version: 0.1.0
+#    manifest_sha256: <sha256>

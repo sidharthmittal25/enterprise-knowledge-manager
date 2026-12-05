@@ -1,0 +1,48 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://kg.example.com/ontology/core> a owl:Ontology ;
+    rdfs:label "Enterprise Core Ontology"@en ;
+    dcterms:description "Upper-level concepts shared by all domain modules."@en ;
+    dcterms:license <https://example.com/licenses/internal> ;
+    owl:versionInfo "0.1.0" .
+
+core:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:subClassOf core:Party ;
+    skos:definition "A legal entity such as a company or public body."@en ;
+    core:owner "kg-core-team" ;
+    core:status "approved" .
+
+core:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    skos:definition "A person or organization that participates in business relationships."@en ;
+    core:owner "kg-core-team" ;
+    core:status "approved" .
+
+core:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:subClassOf core:Party ;
+    skos:definition "An individual human being."@en ;
+    core:owner "kg-core-team" ;
+    core:status "approved" .
+
+core:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain core:Party ;
+    rdfs:range xsd:string ;
+    skos:definition "The display name of a party."@en ;
+    core:owner "kg-core-team" ;
+    core:status "approved" .
+
+core:owner a owl:AnnotationProperty ;
+    rdfs:label "owner"@en ;
+    skos:definition "Team accountable for the term."@en .
+
+core:status a owl:AnnotationProperty ;
+    rdfs:label "status"@en ;
+    skos:definition "Lifecycle status of the term: draft, approved or deprecated."@en .

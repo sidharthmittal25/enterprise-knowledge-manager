@@ -1,0 +1,53 @@
+# Phase 0 placeholder for the KLM validation check.
+# Replaced in F1.8 by the full `klm validate` pipeline (ROBOT, SHACL, data checks).
+name: klm-validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    name: klm/validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install "rdflib>=7.1,<8" "pyshacl>=0.29"
+      - name: Parse all RDF files
+        shell: python
+        run: |
+          import pathlib, sys
+          from rdflib import Graph
+          fmts = {".ttl": "turtle", ".owl": "xml", ".rdf": "xml", ".jsonld": "json-ld", ".nt": "nt"}
+          failed = 0
+          for p in sorted(pathlib.Path(".").rglob("*")):
+              if p.suffix in fmts and ".git" not in p.parts:
+                  try:
+                      Graph().parse(p, format=fmts[p.suffix])
+                      print(f"ok    {p}")
+                  except Exception as e:
+                      failed += 1
+                      print(f"FAIL  {p}: {e}")
+          sys.exit(1 if failed else 0)
+      - name: SHACL shape fixtures (valid must conform, invalid must fail)
+        shell: python
+        run: |
+          import pathlib, sys
+          from pyshacl import validate
+          from rdflib import Graph
+          shapes = Graph()
+          for p in pathlib.Path("shapes").glob("*.shapes.ttl"):
+              shapes.parse(p)
+          failed = 0
+          for p in sorted(pathlib.Path("tests/shapes").rglob("*.ttl")):
+              expect = p.parent.name == "valid"
+              conforms, _, text = validate(Graph().parse(p), shacl_graph=shapes)
+              ok = conforms == expect
+              failed += not ok
+              print(f"{'ok  ' if ok else 'FAIL'}  {p} (expected {'conform' if expect else 'violation'})")
+              if not ok:
+                  print(text)
+          sys.exit(1 if failed else 0)

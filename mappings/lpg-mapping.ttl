@@ -1,0 +1,43 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix kl: <https://kg.example.com/meta/lpg#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://kg.example.com/meta/lpg-mapping> a owl:Ontology ;
+    rdfs:label "LPG mapping for the customer domain"@en .
+
+kl:edgeLabel a owl:AnnotationProperty .
+
+kl:keyProperty a owl:AnnotationProperty .
+
+kl:propertyName a owl:AnnotationProperty .
+
+kl:vertexLabel a owl:AnnotationProperty .
+
+core:name kl:propertyName "name" .
+
+cust:Account kl:keyProperty cust:accountNo ;
+    kl:vertexLabel "Account" .
+
+cust:Customer kl:keyProperty cust:customerId ;
+    kl:vertexLabel "Customer" .
+
+cust:Product kl:keyProperty cust:productCode ;
+    kl:vertexLabel "Product" .
+
+cust:accountNo kl:propertyName "account_no" .
+
+cust:balance kl:propertyName "balance" .
+
+cust:customerId kl:propertyName "customer_id" .
+
+cust:hasAccount kl:edgeLabel "HAS_ACCOUNT" .
+
+cust:ofProduct kl:edgeLabel "OF_PRODUCT" .
+
+cust:openedOn kl:propertyName "opened_on" .
+
+cust:productCode kl:propertyName "product_code" .
+
+cust:segment kl:propertyName "segment" .

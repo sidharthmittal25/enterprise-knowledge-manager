@@ -1,0 +1,8 @@
+@prefix core: <https://kg.example.com/ontology/core#> .
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix ex: <https://kg.example.com/data/> .
+
+ex:C000002 a cust:Customer ;
+    core:name "Ravi Kumar" ;
+    cust:customerId "C000002" ;
+    cust:segment "VIP" .

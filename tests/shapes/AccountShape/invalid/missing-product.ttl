@@ -1,0 +1,7 @@
+@prefix cust: <https://kg.example.com/ontology/customer#> .
+@prefix ex: <https://kg.example.com/data/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:A2002 a cust:Account ;
+    cust:accountNo "A2002" ;
+    cust:openedOn "2023-11-16"^^xsd:date .
