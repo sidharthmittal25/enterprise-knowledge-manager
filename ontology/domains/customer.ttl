@@ -11,13 +11,19 @@
     dcterms:description "Customers, their accounts and the products those accounts hold."@en ;
     dcterms:license <https://example.com/licenses/internal> ;
     owl:imports <https://kg.example.com/ontology/core> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 cust:Account a owl:Class ;
     rdfs:label "Account"@en ;
     skos:definition "A contractual arrangement through which a customer uses a product."@en ;
     core:owner "customer-domain" ;
     core:status "approved" .
+
+cust:Branch a owl:Class ;
+    rdfs:label "Branch"@en ;
+    skos:definition "A physical location where accounts are opened and serviced."@en ;
+    core:owner "customer-domain" ;
+    core:status "draft" .
 
 cust:Customer a owl:Class ;
     rdfs:label "Customer"@en ;
@@ -66,6 +72,14 @@ cust:hasAccount a owl:ObjectProperty ;
     skos:definition "Links a customer to an account they hold."@en ;
     core:owner "customer-domain" ;
     core:status "approved" .
+
+cust:heldAt a owl:ObjectProperty ;
+    rdfs:label "held at"@en ;
+    rdfs:domain cust:Account ;
+    rdfs:range cust:Branch ;
+    skos:definition "The branch where the account is held."@en ;
+    core:owner "customer-domain" ;
+    core:status "draft" .
 
 cust:ofProduct a owl:FunctionalProperty,
         owl:ObjectProperty ;
